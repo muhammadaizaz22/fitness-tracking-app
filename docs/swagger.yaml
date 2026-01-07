@@ -1,0 +1,1268 @@
+basePath: /api/v1
+definitions:
+  app.APIResponse:
+    properties:
+      errors:
+        items:
+          type: string
+        type: array
+      results: {}
+    type: object
+  app.Event:
+    properties:
+      end:
+        type: string
+      start:
+        type: string
+      title:
+        type: string
+      url:
+        type: string
+    type: object
+  app.ManualWorkout:
+    properties:
+      date:
+        type: string
+      distance:
+        type: number
+      duration_hours:
+        type: integer
+      duration_minutes:
+        type: integer
+      duration_seconds:
+        type: integer
+      location:
+        type: string
+      name:
+        type: string
+      notes:
+        type: string
+      repetitions:
+        type: integer
+      timezone:
+        type: string
+      type:
+        $ref: '#/definitions/database.WorkoutType'
+      weight:
+        type: number
+    type: object
+  app.Measurement:
+    properties:
+      date:
+        description: The date of the measurement
+        type: string
+      height:
+        description: The height of the user, in centimeter
+        type: number
+      height_unit:
+        description: The unit of the height (or the user's preferred unit)
+        type: string
+      steps:
+        description: The number of steps taken
+        type: number
+      weight:
+        description: The weight of the user, in kilograms
+        type: number
+      weight_unit:
+        description: The unit of the weight (or the user's preferred unit)
+        type: string
+    type: object
+  database.BreakdownItem:
+    properties:
+      counter:
+        description: Counter of this item in the list of items
+        type: integer
+      distance:
+        description: Distance in this item
+        type: number
+      duration:
+        description: Duration in this item
+        type: integer
+      firstPoint:
+        allOf:
+        - $ref: '#/definitions/database.MapPoint'
+        description: First GPS point in this item
+      isBest:
+        description: Whether this item is the best of the list
+        type: boolean
+      isWorst:
+        description: Whether this item is the worst of the list
+        type: boolean
+      lastPoint:
+        allOf:
+        - $ref: '#/definitions/database.MapPoint'
+        description: Last GPS point in this item
+      localAverageSpeed:
+        description: The average speed in the bucket, localized
+        type: string
+      localCadence:
+        description: The starting cadence in the bucket, localized
+        type: string
+      localDistance:
+        description: The total distance in the bucket, localized
+        type: string
+      localElevation:
+        description: The starting elevation in the bucket, localized
+        type: string
+      localHeartRate:
+        description: The starting heart rate in the bucket, localized
+        type: string
+      localTotalDistance:
+        description: Total distance in all items up to and including this item
+        type: string
+      speed:
+        description: Speed in this item
+        type: number
+      totalDistance:
+        description: Total distance in all items up to and including this item
+        type: number
+      totalDuration:
+        description: Total duration in all items up to and including this item
+        type: integer
+      totalDurationSeconds:
+        description: The total duration in the bucket, in seconds
+        type: number
+      unitCount:
+        description: Count of the unit per item
+        type: number
+      unitName:
+        description: Unit name
+        type: string
+    type: object
+  database.Bucket:
+    properties:
+      averageSpeed:
+        description: The average speed in the bucket
+        type: number
+      averageSpeedNoPause:
+        description: The average speed without pause in the bucket
+        type: number
+      bucket:
+        description: The name of the bucket
+        type: string
+      distance:
+        description: The total distance in the bucket
+        type: number
+      duration:
+        description: The total duration in the bucket
+        type: integer
+      durationSeconds:
+        description: The total duration in the bucket, in seconds
+        type: number
+      localAverageSpeed:
+        description: The average speed in the bucket, localized
+        type: string
+      localAverageSpeedNoPause:
+        description: The average speed without pause in the bucket, localized
+        type: string
+      localDistance:
+        description: The total distance in the bucket, localized
+        type: string
+      localDuration:
+        description: The total duration in the bucket, localized
+        type: string
+      localMaxSpeed:
+        description: The max speed in the bucket, localized
+        type: string
+      localUp:
+        description: The total up elevation in the bucket, localized
+        type: string
+      maxSpeed:
+        description: The max speed in the bucket
+        type: number
+      raw_bucket:
+        description: One day in the bucket (for statistic rendering)
+        type: string
+      up:
+        description: The total up elevation in the bucket
+        type: number
+      workoutType:
+        allOf:
+        - $ref: '#/definitions/database.WorkoutType'
+        description: The type of the workout
+      workouts:
+        description: The number of workouts in the bucket
+        type: integer
+    type: object
+  database.Buckets:
+    properties:
+      buckets:
+        additionalProperties:
+          $ref: '#/definitions/database.Bucket'
+        type: object
+      localWorkoutType:
+        type: string
+      workoutType:
+        $ref: '#/definitions/database.WorkoutType'
+    type: object
+  database.DurationRecord:
+    properties:
+      date:
+        description: The timestamp of the record
+        type: string
+      id:
+        description: The workout ID of the record
+        type: integer
+      value:
+        description: The value of the record
+        type: integer
+    type: object
+  database.Equipment:
+    properties:
+      active:
+        description: Whether this equipment is active
+        type: boolean
+      createdAt:
+        type: string
+      default_for:
+        description: Which workout types to add this equipment by default
+        items:
+          $ref: '#/definitions/database.WorkoutType'
+        type: array
+      description:
+        description: More information about the equipment
+        type: string
+      id:
+        type: integer
+      name:
+        description: The name of the gear
+        type: string
+      updatedAt:
+        type: string
+      user:
+        $ref: '#/definitions/database.User'
+      userID:
+        description: The ID of the user who owns the workout
+        type: integer
+      workouts:
+        items:
+          $ref: '#/definitions/database.Workout'
+        type: array
+    type: object
+  database.ExtraMetrics:
+    additionalProperties:
+      format: float64
+      type: number
+    type: object
+  database.Float64Record:
+    properties:
+      date:
+        description: The timestamp of the record
+        type: string
+      id:
+        description: The workout ID of the record
+        type: integer
+      value:
+        description: The value of the record
+        type: number
+    type: object
+  database.GPXData:
+    properties:
+      checksum:
+        description: The checksum of the content
+        items:
+          type: integer
+        type: array
+      content:
+        description: The file content
+        items:
+          type: integer
+        type: array
+      createdAt:
+        type: string
+      filename:
+        description: The filename of the file
+        type: string
+      id:
+        type: integer
+      updatedAt:
+        type: string
+      workoutID:
+        description: The ID of the workout
+        type: integer
+    type: object
+  database.MapCenter:
+    properties:
+      lat:
+        description: Latitude
+        type: number
+      lng:
+        description: Longitude
+        type: number
+      tz:
+        description: Timezone
+        type: string
+    type: object
+  database.MapData:
+    properties:
+      address:
+        allOf:
+        - $ref: '#/definitions/geo.Address'
+        description: The address of the workout
+      addressString:
+        description: The generic location of the workout
+        type: string
+      averageCadence:
+        description: The average cadence of the workout
+        type: number
+      averageSpeed:
+        description: The average speed of the workout
+        type: number
+      averageSpeedNoPause:
+        description: The average speed of the workout without pausing
+        type: number
+      center:
+        allOf:
+        - $ref: '#/definitions/database.MapCenter'
+        description: The center of the workout (in coordinates)
+      createdAt:
+        type: string
+      creator:
+        description: The tool that created this workout
+        type: string
+      details:
+        allOf:
+        - $ref: '#/definitions/database.MapDataDetails'
+        description: The details of the workout
+      extraMetrics:
+        description: Extra metrics available
+        items:
+          type: string
+        type: array
+      id:
+        type: integer
+      maxCadence:
+        description: The maximum cadence of the workout
+        type: number
+      maxElevation:
+        description: The maximum elevation of the workout
+        type: number
+      maxSpeed:
+        description: The maximum speed of the workout
+        type: number
+      minElevation:
+        description: The minimum elevation of the workout
+        type: number
+      name:
+        description: The name of the workout
+        type: string
+      pauseDuration:
+        description: The total pause duration of the workout
+        type: integer
+      start:
+        description: The start time of the workout
+        type: string
+      stop:
+        description: The stop time of the workout
+        type: string
+      totalDistance:
+        description: The total distance of the workout
+        type: number
+      totalDown:
+        description: The total distance down of the workout
+        type: number
+      totalDuration:
+        description: The total duration of the workout
+        type: integer
+      totalRepetitions:
+        description: The number of repetitions of the workout
+        type: integer
+      totalUp:
+        description: The total distance up of the workout
+        type: number
+      totalWeight:
+        description: The weight of the workout
+        type: number
+      type:
+        description: The type of the workout
+        type: string
+      updatedAt:
+        type: string
+      workoutID:
+        description: The workout this data belongs to
+        type: integer
+    type: object
+  database.MapDataDetails:
+    properties:
+      createdAt:
+        type: string
+      id:
+        type: integer
+      mapDataID:
+        description: The ID of the map data these details belong to
+        type: integer
+      points:
+        description: The GPS points of the workout
+        items:
+          $ref: '#/definitions/database.MapPoint'
+        type: array
+      updatedAt:
+        type: string
+    type: object
+  database.MapPoint:
+    properties:
+      distance:
+        description: The distance from the previous point
+        type: number
+      duration:
+        description: The duration from the previous point
+        type: integer
+      elevation:
+        description: The elevation of the point
+        type: number
+      extraMetrics:
+        allOf:
+        - $ref: '#/definitions/database.ExtraMetrics'
+        description: Extra metrics at this point
+      lat:
+        description: The latitude of the point
+        type: number
+      lng:
+        description: The longitude of the point
+        type: number
+      time:
+        description: The time the point was recorded
+        type: string
+      totalDistance:
+        description: The total distance of the workout up to this point
+        type: number
+      totalDuration:
+        description: The total duration of the workout up to this point
+        type: integer
+    type: object
+  database.Measurement:
+    properties:
+      createdAt:
+        type: string
+      date:
+        description: The date of the measurement
+        type: string
+      height:
+        description: The height of the user, in centimeter
+        type: number
+      id:
+        type: integer
+      steps:
+        description: The number of steps taken
+        type: number
+      updatedAt:
+        type: string
+      userID:
+        description: The ID of the user who owns the workout
+        type: integer
+      weight:
+        description: The weight of the user, in kilograms
+        type: number
+    type: object
+  database.Profile:
+    properties:
+      api_active:
+        description: Whether the user's API key is active
+        type: boolean
+      auto_import_directory:
+        description: The user's preferred directory for auto-import
+        type: string
+      createdAt:
+        type: string
+      id:
+        type: integer
+      language:
+        description: The user's preferred language
+        type: string
+      prefer_full_date:
+        description: Whether to show full dates in the workout details
+        type: boolean
+      preferredUnits:
+        allOf:
+        - $ref: '#/definitions/database.UserPreferredUnits'
+        description: The user's preferred units
+      socials_disabled:
+        description: Whether social sharing buttons are disabled when viewing a workout
+        type: boolean
+      theme:
+        description: The user's preferred color scheme
+        type: string
+      timezone:
+        description: The user's preferred timezone
+        type: string
+      totals_show:
+        allOf:
+        - $ref: '#/definitions/database.WorkoutType'
+        description: What workout type of totals to show
+      updatedAt:
+        type: string
+      userID:
+        description: The ID of the user who owns this profile
+        type: integer
+    type: object
+  database.RouteSegment:
+    properties:
+      addressString:
+        description: The generic location of the workout
+        type: string
+      bidirectional:
+        description: Whether the route segment is bidirectional
+        type: boolean
+      center:
+        allOf:
+        - $ref: '#/definitions/database.MapCenter'
+        description: The center of the workout (in coordinates)
+      checksum:
+        description: The checksum of the content
+        items:
+          type: integer
+        type: array
+      circular:
+        description: Whether the route segment is circular
+        type: boolean
+      content:
+        description: The file content
+        items:
+          type: integer
+        type: array
+      createdAt:
+        type: string
+      dirty:
+        description: Whether the route segment should be recalculated
+        type: boolean
+      filename:
+        description: The filename of the file
+        type: string
+      geoAddress:
+        allOf:
+        - $ref: '#/definitions/geo.Address'
+        description: The address of the workout
+      id:
+        type: integer
+      maxElevation:
+        description: The maximum elevation of the workout
+        type: number
+      minElevation:
+        description: The minimum elevation of the workout
+        type: number
+      name:
+        description: The name of the workout
+        type: string
+      notes:
+        description: The notes associated with the workout, in markdown
+        type: string
+      points:
+        description: The GPS points of the workout
+        items:
+          $ref: '#/definitions/database.MapPoint'
+        type: array
+      routeSegmentMatches:
+        description: The matches of the route segment
+        items:
+          $ref: '#/definitions/database.RouteSegmentMatch'
+        type: array
+      totalDistance:
+        description: The total distance of the workout
+        type: number
+      totalDown:
+        description: The total distance down of the workout
+        type: number
+      totalUp:
+        description: The total distance up of the workout
+        type: number
+      updatedAt:
+        type: string
+    type: object
+  database.RouteSegmentMatch:
+    properties:
+      distance:
+        description: The total distance of the route segment for this workout
+        type: number
+      duration:
+        description: The total duration of the route segment for this workout
+        type: integer
+      firstID:
+        description: The index of the first point of the route
+        type: integer
+      lastID:
+        description: The index of the last point of the route
+        type: integer
+      routeSegment:
+        $ref: '#/definitions/database.RouteSegment'
+      routeSegmentID:
+        description: The ID of the route segment
+        type: integer
+      workout:
+        $ref: '#/definitions/database.Workout'
+      workoutID:
+        description: The ID of the workout
+        type: integer
+    type: object
+  database.Statistics:
+    properties:
+      bucketFormat:
+        description: The bucket format in strftime format
+        type: string
+      buckets:
+        additionalProperties:
+          $ref: '#/definitions/database.Buckets'
+        description: The statistics buckets
+        type: object
+      userID:
+        description: The user ID
+        type: integer
+    type: object
+  database.User:
+    properties:
+      active:
+        description: Whether the user is active
+        type: boolean
+      admin:
+        description: Whether the user is an admin
+        type: boolean
+      createdAt:
+        type: string
+      id:
+        type: integer
+      lastVersion:
+        description: Which version of the app the user has last seen and acknowledged
+        type: string
+      name:
+        description: The user's name
+        type: string
+      profile:
+        allOf:
+        - $ref: '#/definitions/database.Profile'
+        description: The user's profile settings
+      updatedAt:
+        type: string
+      username:
+        description: The user's username
+        type: string
+    type: object
+  database.UserPreferredUnits:
+    properties:
+      distance:
+        description: The user's preferred distance unit
+        type: string
+      elevation:
+        description: The user's preferred elevation unit
+        type: string
+      height:
+        description: The user's preferred height unit
+        type: string
+      speed:
+        description: The user's preferred speed unit
+        type: string
+      weight:
+        description: The user's preferred weight unit
+        type: string
+    type: object
+  database.Workout:
+    properties:
+      createdAt:
+        type: string
+      data:
+        allOf:
+        - $ref: '#/definitions/database.MapData'
+        description: The map data associated with the workout
+      date:
+        description: The timestamp the workout was recorded
+        type: string
+      dirty:
+        description: Whether the workout has been modified and the details should
+          be re-rendered
+        type: boolean
+      equipment:
+        description: Which equipment is used for this workout
+        items:
+          $ref: '#/definitions/database.Equipment'
+        type: array
+      gpx:
+        allOf:
+        - $ref: '#/definitions/database.GPXData'
+        description: The file data associated with the workout
+      id:
+        type: integer
+      name:
+        description: The name of the workout
+        type: string
+      notes:
+        description: The notes associated with the workout, in markdown
+        type: string
+      publicUUID:
+        description: UUID to publicly share a workout - this UUID can be rotated
+        type: string
+      routeSegmentMatches:
+        description: Which route segments match
+        items:
+          $ref: '#/definitions/database.RouteSegmentMatch'
+        type: array
+      type:
+        allOf:
+        - $ref: '#/definitions/database.WorkoutType'
+        description: The type of the workout
+      updatedAt:
+        type: string
+      user:
+        allOf:
+        - $ref: '#/definitions/database.User'
+        description: The user who owns the workout
+      userID:
+        description: The ID of the user who owns the workout
+        type: integer
+    type: object
+  database.WorkoutBreakdown:
+    properties:
+      items:
+        items:
+          $ref: '#/definitions/database.BreakdownItem'
+        type: array
+      unit:
+        type: string
+    type: object
+  database.WorkoutRecord:
+    properties:
+      active:
+        description: Whether there is any data in the record
+        type: boolean
+      averageSpeed:
+        allOf:
+        - $ref: '#/definitions/database.Float64Record'
+        description: The record with the maximum average speed
+      averageSpeedNoPause:
+        allOf:
+        - $ref: '#/definitions/database.Float64Record'
+        description: The record with the maximum average speed without pause
+      distance:
+        allOf:
+        - $ref: '#/definitions/database.Float64Record'
+        description: The record with the maximum distance
+      duration:
+        allOf:
+        - $ref: '#/definitions/database.DurationRecord'
+        description: The record with the maximum duration
+      maxSpeed:
+        allOf:
+        - $ref: '#/definitions/database.Float64Record'
+        description: The record with the maximum max speed
+      totalUp:
+        allOf:
+        - $ref: '#/definitions/database.Float64Record'
+        description: The record with the maximum up elevation
+      workoutType:
+        allOf:
+        - $ref: '#/definitions/database.WorkoutType'
+        description: The type of the workout
+    type: object
+  database.WorkoutType:
+    enum:
+    - unknown
+    - auto
+    - running
+    - cycling
+    - e-cycling
+    - horse-riding
+    - inline-skating
+    - walking
+    - skiing
+    - snowboarding
+    - swimming
+    - kayaking
+    - golfing
+    - hiking
+    - push-ups
+    - weight-lifting
+    - rowing
+    - other
+    type: string
+    x-enum-varnames:
+    - WorkoutTypeUnknown
+    - WorkoutTypeAutoDetect
+    - WorkoutTypeRunning
+    - WorkoutTypeCycling
+    - WorkoutTypeECycling
+    - WorkoutTypeHorseRiding
+    - WorkoutTypeInlineSkating
+    - WorkoutTypeWalking
+    - WorkoutTypeSkiing
+    - WorkoutTypeSnowboarding
+    - WorkoutTypeSwimming
+    - WorkoutTypeKayaking
+    - WorkoutTypeGolfing
+    - WorkoutTypeHiking
+    - WorkoutTypePushups
+    - WorkoutTypeWeightLifting
+    - WorkoutTypeRowing
+    - WorkoutTypeOther
+  geo.Address:
+    properties:
+      city:
+        type: string
+      country:
+        type: string
+      countryCode:
+        type: string
+      county:
+        type: string
+      formattedAddress:
+        type: string
+      houseNumber:
+        type: string
+      postcode:
+        type: string
+      state:
+        type: string
+      stateCode:
+        type: string
+      stateDistrict:
+        type: string
+      street:
+        type: string
+      suburb:
+        type: string
+    type: object
+  geojson.Feature:
+    properties:
+      bbox:
+        items:
+          type: number
+        type: array
+      geometry: {}
+      id: {}
+      properties:
+        $ref: '#/definitions/geojson.Properties'
+      type:
+        type: string
+    type: object
+  geojson.FeatureCollection:
+    properties:
+      bbox:
+        items:
+          type: number
+        type: array
+      features:
+        items:
+          $ref: '#/definitions/geojson.Feature'
+        type: array
+      type:
+        type: string
+    type: object
+  geojson.Properties:
+    additionalProperties: true
+    type: object
+info:
+  contact:
+    url: https://github.com/jovandeginste/workout-tracker/issues
+  description: A workout tracking web application for personal use (or family, friends),
+    geared towards running and other GPX-based activities
+  license:
+    name: MIT
+    url: https://github.com/jovandeginste/workout-tracker?tab=License-1-ov-file
+  title: Workout Tracker
+  version: "1.0"
+paths:
+  /daily:
+    get:
+      parameters:
+      - description: Number of measurements to return; default 50; -1 is no limit
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/app.APIResponse'
+            - properties:
+                results:
+                  items:
+                    $ref: '#/definitions/database.Measurement'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/app.APIResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/app.APIResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/app.APIResponse'
+      summary: List the daily measurements of the current user
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Measurement data
+        in: body
+        name: measurement
+        required: true
+        schema:
+          $ref: '#/definitions/app.Measurement'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/app.APIResponse'
+            - properties:
+                results:
+                  $ref: '#/definitions/database.Measurement'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/app.APIResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/app.APIResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/app.APIResponse'
+      summary: Update the daily measurement of the current user
+  /import/{program}:
+    post:
+      parameters:
+      - description: Program that generates the workout file
+        in: path
+        name: program
+        required: true
+        type: string
+      - description: Name of the imported workout
+        in: query
+        name: name
+        type: string
+      - description: Type of the imported workout
+        in: query
+        name: type
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/app.APIResponse'
+            - properties:
+                results:
+                  $ref: '#/definitions/database.Workout'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/app.APIResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/app.APIResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/app.APIResponse'
+      summary: Import a workout
+  /records:
+    get:
+      parameters:
+      - description: Workout type
+        in: query
+        name: type
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/app.APIResponse'
+            - properties:
+                results:
+                  $ref: '#/definitions/database.WorkoutRecord'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/app.APIResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/app.APIResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/app.APIResponse'
+      summary: List all records of the current user for the specified workout type
+  /statistics:
+    get:
+      parameters:
+      - description: Start of time range
+        in: query
+        name: since
+        type: string
+      - description: Bucket size
+        in: query
+        name: per
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/app.APIResponse'
+            - properties:
+                results:
+                  $ref: '#/definitions/database.Statistics'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/app.APIResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/app.APIResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/app.APIResponse'
+      summary: List all statistics of the current user
+  /totals:
+    get:
+      parameters:
+      - description: Workout type
+        in: query
+        name: type
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/app.APIResponse'
+            - properties:
+                results:
+                  $ref: '#/definitions/database.Bucket'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/app.APIResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/app.APIResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/app.APIResponse'
+      summary: List all totals of the current user for the specified workout type
+  /whoami:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/app.APIResponse'
+            - properties:
+                results:
+                  $ref: '#/definitions/database.User'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/app.APIResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/app.APIResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/app.APIResponse'
+      summary: Show the information of the owner of the API key
+  /workouts:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/app.APIResponse'
+            - properties:
+                results:
+                  items:
+                    $ref: '#/definitions/database.Workout'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/app.APIResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/app.APIResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/app.APIResponse'
+      summary: List all workouts of the current user
+  /workouts/:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Workout data
+        in: body
+        name: workout
+        required: true
+        schema:
+          $ref: '#/definitions/app.ManualWorkout'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/app.APIResponse'
+            - properties:
+                results:
+                  $ref: '#/definitions/app.ManualWorkout'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/app.APIResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/app.APIResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/app.APIResponse'
+      summary: Create a new workout
+  /workouts/{id}:
+    get:
+      parameters:
+      - description: Workout ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Include details
+        in: query
+        name: details
+        type: boolean
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/app.APIResponse'
+            - properties:
+                results:
+                  $ref: '#/definitions/database.Workout'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/app.APIResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/app.APIResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/app.APIResponse'
+      summary: Get all information about a workout
+  /workouts/{id}/breakdown:
+    get:
+      parameters:
+      - description: Workout ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Unit
+        in: query
+        name: unit
+        type: string
+      - description: Count
+        in: query
+        name: count
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/app.APIResponse'
+            - properties:
+                results:
+                  $ref: '#/definitions/database.WorkoutBreakdown'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/app.APIResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/app.APIResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/app.APIResponse'
+      summary: Break down a workdown per units
+  /workouts/coordinates:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/app.APIResponse'
+            - properties:
+                results:
+                  $ref: '#/definitions/geojson.FeatureCollection'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/app.APIResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/app.APIResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/app.APIResponse'
+      summary: List all coordinates of all workouts of the current user
+swagger: "2.0"
