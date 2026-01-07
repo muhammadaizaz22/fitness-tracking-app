@@ -5,7 +5,7 @@ filippo.io/edwards25519/field
 # github.com/KyleBanks/depth v1.2.1
 ## explicit
 github.com/KyleBanks/depth
-# github.com/a-h/templ v0.3.943
+# github.com/a-h/templ v0.3.977
 ## explicit; go 1.23.0
 github.com/a-h/templ
 github.com/a-h/templ/runtime
@@ -219,7 +219,7 @@ github.com/microcosm-cc/bluemonday/css
 # github.com/mitchellh/mapstructure v1.5.0
 ## explicit; go 1.14
 github.com/mitchellh/mapstructure
-# github.com/muktihari/fit v0.26.1
+# github.com/muktihari/fit v0.27.1
 ## explicit; go 1.24.0
 github.com/muktihari/fit/decoder
 github.com/muktihari/fit/internal/sliceutil
@@ -291,7 +291,7 @@ github.com/samber/lo/internal/constraints
 github.com/samber/lo/internal/xrand
 github.com/samber/lo/internal/xtime
 github.com/samber/lo/mutable
-# github.com/samber/slog-echo v1.18.0
+# github.com/samber/slog-echo v1.19.1
 ## explicit; go 1.21
 github.com/samber/slog-echo
 # github.com/sersh88/timeago v1.0.0
